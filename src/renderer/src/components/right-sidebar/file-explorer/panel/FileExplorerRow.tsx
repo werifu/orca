@@ -239,6 +239,8 @@ export function FileExplorerRow({
                 <Loader2 className="size-3 shrink-0 animate-spin text-muted-foreground" />
               ) : showLoadError ? (
                 <CircleAlert className="size-3 shrink-0 text-destructive" />
+              ) : node.isSymlink ? (
+                <Link className="size-3 shrink-0 text-muted-foreground" />
               ) : (
                 <FolderIcon
                   folderPath={compactSegment?.tail.name ?? node.name}
